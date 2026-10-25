@@ -8,14 +8,52 @@
  
 var solveSudoku = function(board) {
      for(brdCursor = 0;brdCursor < 9; brdCursor++){
-    	console.log(board[brdCursor])
+    	console.log("Board Row [" + brdCursor + "]", board[brdCursor])
+        board[brdCursor] = rowWiseCheck(board[brdCursor], brdCursor);
     }
+
+    console.log("Final Board:", board);
 };
 
-var rowWiseCheck = function(row, rowIndex, colIndex){
+var rowWiseCheck = function(row, rowIdx){
+    numsPres = [];
+    numsValid = [];
 	for(rowCursor = 0; rowCursor < 9; rowCursor++){
-    	
+        console.log("Row [" + rowCursor + "]", row[rowCursor]);
+        if(row[rowCursor] != '.')
+        {
+            numsPres.push(row[rowCursor]);
+        }
     }
+    console.log("Numbers present in row [" + rowIdx + "]:", numsPres);
+
+    for(num = 1; num <= 9; num++){
+        console.log(numsPres)
+        if(!numsPres.includes(num.toString()))
+        {
+            numsValid.push(num.toString());
+        }
+    }
+
+    console.log("Numbers that can be valid in row [" + rowIdx + "]:", numsValid);
+
+    numValidIndex = 0;
+    
+    for(rowCursor = 0; rowCursor < 9; rowCursor++){
+        console.log("Row [" + rowCursor + "]", row[rowCursor]);
+        if(row[rowCursor] == '.')
+        {
+            if(numValidIndex < numsValid.length){
+                row[rowCursor] = numsValid[numValidIndex];
+                numValidIndex++;
+            }
+        }
+    }
+
+    return row;
+
+
+
 }
 
 solveSudoku(board);
