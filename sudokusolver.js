@@ -8,14 +8,27 @@
 var renderMatrix = function(board, tableId){
     const table = document.getElementById(tableId);
 
-        board.forEach(rowData => {
-        const tr = document.createElement("tr");
-        rowData.forEach(value => {
-            const td = document.createElement("td");
-            td.textContent = value;
-            tr.appendChild(td);
-        });
-        table.appendChild(tr);
+        board.forEach((rowData, rowIndex) => {
+            const tr = document.createElement("tr");
+            rowData.forEach((value, colIndex) => {
+                const td = document.createElement("td");
+                td.textContent = value;
+                tr.appendChild(td);
+
+                if(colIndex== 0){
+                    td.style.borderLeft = '3px solid black';
+                }
+                if(rowIndex== 0){
+                    td.style.borderTop = '3px solid black';
+                }
+                if((colIndex + 1)%3 == 0){
+                    td.style.borderRight = '3px solid black';
+                }
+                if((rowIndex + 1)%3 == 0){
+                    td.style.borderBottom = '3px solid black';
+                }
+            });
+            table.appendChild(tr);
         });
 }
 
