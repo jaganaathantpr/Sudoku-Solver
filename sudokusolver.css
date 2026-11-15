@@ -1,0 +1,26 @@
+.tables{
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+}
+
+.matrix-box{
+    width: 45%;
+}
+
+.matrix-box h3{
+    text-align: center;
+    margin: 0 0 8px;
+}
+
+.matrix-box table{
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+.matrix-box td{
+    border: 1px solid #333;
+    text-align: center;
+    padding: 8px;
+}
